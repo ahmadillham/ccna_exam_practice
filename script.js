@@ -5,7 +5,8 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-  const BASE_TITLE = "CCNA 200-301 v1.1";
+  const BASE_TITLE = document.title;
+  const HOME_ID = "c-home";
   const body = document.body;
   const content = $("#content");
   const filter = $("#filter");
@@ -17,31 +18,18 @@
   const mobileQuery = window.matchMedia("(max-width: 900px)");
 
   /* ---------- data yang di-cache sekali (tidak di-query ulang setiap navigasi) */
-  const tabs = $$(".tab");
-  const navs = { command: $("#nav-command"), rangkuman: $("#nav-rangkuman") };
-  const linksByTab = {
-    command: $$(".nav-link", navs.command),
-    rangkuman: $$(".nav-link", navs.rangkuman),
-  };
-  const groupsByTab = {
-    command: $$(".nav-group", navs.command),
-    rangkuman: $$(".nav-group", navs.rangkuman),
-  };
+  const nav = $("#nav-command");
+  const groups = $$(".nav-group", nav);
+  const links = $$(".nav-link", nav);
   const pages = new Map($$(".page").map((page) => [page.id, page]));
-  const linkById = new Map(
-    [...linksByTab.command, ...linksByTab.rangkuman].map((a) => [a.dataset.id, a])
-  );
-  const haystack = new Map(
-    [...linkById.values()].map((a) => [a, `${a.textContent} ${a.dataset.keys || ""}`.toLowerCase()])
-  );
+  const linkById = new Map(links.map((link) => [link.dataset.id, link]));
+  const haystack = new Map(links.map((link) => {
+    const headings = $$("h2.sub", pages.get(link.dataset.id)).map((heading) => heading.textContent);
+    return [link, [link.textContent, ...headings].join(" ").toLowerCase()];
+  }));
 
-  const lastOf = { command: "c-home", rangkuman: "s-home" };
-  let currentTab = "command";
   let currentId = null;
   let activeLink = null;
-  // ke mana fokus dipindah setelah navigasi: "content" (judul halaman) atau elemen tertentu.
-  // Browser melepas fokus saat URL berpindah ke fragmen, jadi saat pindah tab fokus dikembalikan ke tombolnya.
-  let pendingFocus = "content";
 
   /* ---------- pengumuman untuk screen reader */
   let announceTimer = 0;
@@ -49,14 +37,6 @@
     clearTimeout(announceTimer);
     srStatus.textContent = "";
     announceTimer = setTimeout(() => { srStatus.textContent = message; }, 50);
-  }
-
-  /* ---------- tab (Command / Rangkuman) */
-  function setTab(tab) {
-    currentTab = tab;
-    tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.tab === tab)));
-    Object.entries(navs).forEach(([name, nav]) => { nav.hidden = name !== tab; });
-    applyFilter();
   }
 
   /* ---------- routing berbasis hash: #halaman atau #halaman--sub-judul */
@@ -91,11 +71,8 @@
     else if (item.bottom > box.bottom) sideScroll.scrollTop += item.bottom - box.bottom + 8;
   }
 
-  function show({ id, anchor }, { focus = "content" } = {}) {
+  function show({ id, anchor }, focus) {
     const page = pages.get(id);
-    const tab = page.dataset.tab;
-    if (tab !== currentTab) setTab(tab);
-    lastOf[tab] = id;
     currentId = id;
 
     pages.forEach((p) => { p.hidden = p !== page; });
@@ -105,31 +82,23 @@
     if (activeLink) activeLink.setAttribute("aria-current", "page");
 
     const h1 = $("h1", page);
-    document.title = `${h1 ? `${h1.textContent} · ` : ""}${BASE_TITLE}`;
+    document.title = id === HOME_ID ? BASE_TITLE : `${h1.textContent} · ${BASE_TITLE}`;
 
-    buildPager(id, tab);
+    buildPager(id);
     updateScrollable();
 
     const target = anchor || h1;
     if (anchor) anchor.scrollIntoView(); else window.scrollTo(0, 0);
-    if (focus === "content") focusElement(target);
-    else if (focus) focus.focus({ preventScroll: true });
+    if (focus) focusElement(target);
 
     if (activeLink && !activeLink.hidden) revealInSidebar(activeLink);
     setMenu(false);
   }
 
   function route({ first = false } = {}) {
-    const target = resolve(readHash()) || { id: lastOf[currentTab], anchor: null };
+    const target = resolve(readHash()) || { id: HOME_ID, anchor: null };
     // saat pertama dibuka fokus tidak direbut; navigasi berikutnya memindahkan fokus
-    const focus = first ? null : pendingFocus;
-    pendingFocus = "content";
-    show(target, { focus });
-  }
-
-  function go(id, { focus = "content" } = {}) {
-    pendingFocus = focus;
-    if (location.hash === `#${id}`) route(); else location.hash = id;
+    show(target, !first);
   }
 
   window.addEventListener("hashchange", () => route());
@@ -147,8 +116,7 @@
     return a;
   }
 
-  function buildPager(id, tab) {
-    const links = linksByTab[tab];
+  function buildPager(id) {
     const i = links.findIndex((a) => a.dataset.id === id);
     const items = [];
     if (i > 0) items.push(pagerLink("prev", "← Sebelumnya", links[i - 1]));
@@ -161,8 +129,9 @@
   function applyFilter() {
     const q = filter.value.trim().toLowerCase();
     let any = false;
-    groupsByTab[currentTab].forEach((group) => {
-      const groupHit = q !== "" && $(".nav-title", group).textContent.toLowerCase().includes(q);
+    groups.forEach((group) => {
+      const groupName = $(".nav-title", group)?.textContent.toLowerCase();
+      const groupHit = q !== "" && groupName?.includes(q);
       let visible = 0;
       $$(".nav-link", group).forEach((a) => {
         const ok = q === "" || groupHit || haystack.get(a).includes(q);
@@ -178,20 +147,16 @@
   filter.addEventListener("input", applyFilter);
   filter.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
-      const first = linksByTab[currentTab].find((a) => !a.hidden);
-      if (first) go(first.dataset.id);
+      const first = links.find((a) => !a.hidden);
+      if (!first) return;
+      const id = first.dataset.id;
+      if (location.hash === `#${id}`) route(); else location.hash = id;
     } else if (e.key === "Escape" && filter.value) {
       // Esc pertama menghapus filter; Esc berikutnya menutup menu / melepas fokus
       filter.value = "";
       applyFilter();
       e.stopPropagation();
     }
-  });
-
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      if (tab.dataset.tab !== currentTab) go(lastOf[tab.dataset.tab], { focus: tab });
-    });
   });
 
   /* ---------- menu mobile */
