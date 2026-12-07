@@ -48,12 +48,17 @@
           <a class="nav-link" href="#c-home" data-id="c-home">Daftar Isi</a>
         </div>
         <div class="nav-group">
-          <div class="nav-title">Network Fundamentals</div>
+          <div class="nav-title">Device Management</div>
+          <a class="nav-link" href="#c-dasar-perangkat" data-id="c-dasar-perangkat" title="Dasar Perangkat">Dasar Perangkat</a>
+          <a class="nav-link" href="#c-backup-upgrade" data-id="c-backup-upgrade" title="Backup &amp; Upgrade">Backup &amp; Upgrade</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-title">IP Addressing</div>
           <a class="nav-link" href="#c-1-6" data-id="c-1-6" title="IPv4 Addressing &amp; Subnetting">IPv4 Addressing &amp; Subnetting</a>
           <a class="nav-link" href="#c-1-8" data-id="c-1-8" title="IPv6 Addressing &amp; Prefix">IPv6 Addressing &amp; Prefix</a>
         </div>
         <div class="nav-group">
-          <div class="nav-title">Network Access</div>
+          <div class="nav-title">Layer 2 &amp; Switching</div>
           <a class="nav-link" href="#c-interface-configuration" data-id="c-interface-configuration" title="Interface Configuration">Interface Configuration</a>
           <a class="nav-link" href="#c-2-1" data-id="c-2-1" title="VLAN">VLAN</a>
           <a class="nav-link" href="#c-2-3" data-id="c-2-3" title="CDP &amp; LLDP">CDP &amp; LLDP</a>
@@ -62,23 +67,23 @@
           <a class="nav-link" href="#c-wireless-wlc-standalone-ap" data-id="c-wireless-wlc-standalone-ap" title="Wireless (WLC &amp; Standalone AP)">Wireless (WLC &amp; Standalone AP)</a>
         </div>
         <div class="nav-group">
-          <div class="nav-title">IP Connectivity</div>
+          <div class="nav-title">Routing &amp; Redundancy</div>
           <a class="nav-link" href="#c-3-3" data-id="c-3-3" title="Static Routing">Static Routing</a>
           <a class="nav-link" href="#c-3-4" data-id="c-3-4" title="OSPFv2 – Single Area">OSPFv2 – Single Area</a>
           <a class="nav-link" href="#c-ospfv3-single-area" data-id="c-ospfv3-single-area" title="OSPFv3 – Single Area">OSPFv3 – Single Area</a>
           <a class="nav-link" href="#c-3-5" data-id="c-3-5" title="First Hop Redundancy Protocol">First Hop Redundancy Protocol</a>
         </div>
         <div class="nav-group">
-          <div class="nav-title">IP Services</div>
+          <div class="nav-title">Network Services</div>
           <a class="nav-link" href="#c-4-1" data-id="c-4-1" title="NAT">NAT</a>
           <a class="nav-link" href="#c-4-2" data-id="c-4-2" title="NTP">NTP</a>
-          <a class="nav-link" href="#c-4-3" data-id="c-4-3" title="DHCPv4">DHCPv4</a>
-          <a class="nav-link" href="#c-dhcpv6" data-id="c-dhcpv6" title="DHCPv6">DHCPv6</a>
-          <a class="nav-link" href="#c-4-8" data-id="c-4-8" title="SSH">SSH</a>
+          <a class="nav-link" href="#c-snmp" data-id="c-snmp" title="SNMP">SNMP</a>
+          <a class="nav-link" href="#c-syslog" data-id="c-syslog" title="Syslog">Syslog</a>
+          <a class="nav-link" href="#c-4-3" data-id="c-4-3" title="DHCP">DHCP</a>
         </div>
         <div class="nav-group">
-          <div class="nav-title">Security Fundamentals</div>
-          <a class="nav-link" href="#c-5-3" data-id="c-5-3" title="Device Access Control">Device Access Control</a>
+          <div class="nav-title">Security</div>
+          <a class="nav-link" href="#c-5-3" data-id="c-5-3" title="Device Access Control &amp; SSH">Device Access Control &amp; SSH</a>
           <a class="nav-link" href="#c-5-6" data-id="c-5-6" title="Access Control List">Access Control List</a>
           <a class="nav-link" href="#c-5-7" data-id="c-5-7" title="Layer 2 Security">Layer 2 Security</a>
           <a class="nav-link" href="#c-2-8" data-id="c-2-8" title="AAA (Authentication, Authorization, Accounting) — TACACS+/RADIUS">AAA (Authentication, Authorization, Accounting) — TACACS+/RADIUS</a>
@@ -102,17 +107,33 @@
     <article class="content" id="content">
       <section class="page" id="c-home">
         <h1>Cisco IOS — Command Cheat Sheet</h1>
-        <blockquote><p>Ringkasan command Cisco IOS untuk konfigurasi dan verifikasi perangkat.</p></blockquote>
+        <blockquote>
+          <p>Ringkasan command Cisco IOS untuk konfigurasi dan verifikasi perangkat.</p>
+          <p><strong>Cara baca</strong></p>
+          <ul>
+            <li><code>&lt;...&gt;</code> = isi sendiri; tanda <code>|</code> di dalamnya = pilih salah satu</li>
+            <li><code>!</code> = komentar di dalam blok, jangan diketik (di bagian Client memakai <code>#</code>)</li>
+            <li>Satu blok = kumpulan variasi command, <strong>bukan skrip untuk di-paste utuh</strong>; baris <code>no ...</code> menonaktifkan atau menghapus command yang sesuai, pakai hanya bila itu yang diinginkan</li>
+            <li><code>! PERINGATAN:</code> menandai command berisiko; <code>! Catatan:</code> menandai prasyarat atau jebakan urutan</li>
+          </ul>
+        </blockquote>
         <h2 id="c-home--daftar-isi">Daftar Isi</h2>
         <div class="toc-group">
-          <h3 class="toc-title">Network Fundamentals</h3>
+          <h3 class="toc-title">Device Management</h3>
+          <ul class="toc">
+            <li><a href="#c-dasar-perangkat">Dasar Perangkat</a></li>
+            <li><a href="#c-backup-upgrade">Backup &amp; Upgrade</a></li>
+          </ul>
+        </div>
+        <div class="toc-group">
+          <h3 class="toc-title">IP Addressing</h3>
           <ul class="toc">
             <li><a href="#c-1-6">IPv4 Addressing &amp; Subnetting</a></li>
             <li><a href="#c-1-8">IPv6 Addressing &amp; Prefix</a></li>
           </ul>
         </div>
         <div class="toc-group">
-          <h3 class="toc-title">Network Access</h3>
+          <h3 class="toc-title">Layer 2 &amp; Switching</h3>
           <ul class="toc">
             <li><a href="#c-interface-configuration">Interface Configuration</a></li>
             <li><a href="#c-2-1">VLAN</a></li>
@@ -123,7 +144,7 @@
           </ul>
         </div>
         <div class="toc-group">
-          <h3 class="toc-title">IP Connectivity</h3>
+          <h3 class="toc-title">Routing &amp; Redundancy</h3>
           <ul class="toc">
             <li><a href="#c-3-3">Static Routing</a></li>
             <li><a href="#c-3-4">OSPFv2 – Single Area</a></li>
@@ -132,19 +153,19 @@
           </ul>
         </div>
         <div class="toc-group">
-          <h3 class="toc-title">IP Services</h3>
+          <h3 class="toc-title">Network Services</h3>
           <ul class="toc">
             <li><a href="#c-4-1">NAT</a></li>
             <li><a href="#c-4-2">NTP</a></li>
-            <li><a href="#c-4-3">DHCPv4</a></li>
-            <li><a href="#c-dhcpv6">DHCPv6</a></li>
-            <li><a href="#c-4-8">SSH</a></li>
+            <li><a href="#c-snmp">SNMP</a></li>
+            <li><a href="#c-syslog">Syslog</a></li>
+            <li><a href="#c-4-3">DHCP</a></li>
           </ul>
         </div>
         <div class="toc-group">
-          <h3 class="toc-title">Security Fundamentals</h3>
+          <h3 class="toc-title">Security</h3>
           <ul class="toc">
-            <li><a href="#c-5-3">Device Access Control</a></li>
+            <li><a href="#c-5-3">Device Access Control &amp; SSH</a></li>
             <li><a href="#c-5-6">Access Control List</a></li>
             <li><a href="#c-5-7">Layer 2 Security</a></li>
             <li><a href="#c-2-8">AAA (Authentication, Authorization, Accounting) — TACACS+/RADIUS</a></li>
@@ -160,6 +181,60 @@
             <li><a href="#c-client-windows-macos-linux">Client (Windows / macOS / Linux)</a></li>
           </ul>
         </div>
+      </section>
+      <section class="page" id="c-dasar-perangkat" hidden>
+        <h1>Dasar Perangkat</h1>
+        <h2 id="c-dasar-perangkat--menyimpan-konfigurasi" class="sub">Menyimpan Konfigurasi</h2>
+        <div class="code-block"><pre><code>Router# copy running-config startup-config
+Router# write memory    ! sama fungsinya dengan perintah di atasnya
+</code></pre></div>
+        <h2 id="c-dasar-perangkat--reload" class="sub">Reload</h2>
+        <div class="code-block"><pre><code>! PERINGATAN: reload memutus semua trafik dan membuang konfigurasi yang belum disimpan
+Router# reload
+! Pengaman saat mengubah konfigurasi remote: jadwalkan reload dulu, ubah konfigurasi, lalu batalkan jika sudah aman.
+! Jika koneksi terputus, perangkat kembali ke startup-config lama (selama konfigurasi belum disimpan).
+Router# reload in &lt;minutes&gt;
+Router# reload cancel
+</code></pre></div>
+        <h2 id="c-dasar-perangkat--banner" class="sub">Banner</h2>
+        <div class="code-block"><pre><code>Router(config)# banner motd # &lt;message&gt; #
+Router(config)# banner login # &lt;message&gt; #
+! &quot;#&quot; hanyalah karakter pemisah; boleh diganti karakter lain yang tidak ada di dalam pesan
+</code></pre></div>
+        <h2 id="c-dasar-perangkat--dns-lookup" class="sub">DNS Lookup</h2>
+        <div class="code-block"><pre><code>Router(config)# no ip domain-lookup    ! cegah delay saat salah ketik command (dianggap nama host)
+Router(config)# ip domain-lookup
+Router(config)# ip name-server &lt;ip-address&gt;
+Router(config)# ip name-server &lt;ip-address-1&gt; &lt;ip-address-2&gt;
+</code></pre></div>
+        <h2 id="c-dasar-perangkat--terminal" class="sub">Terminal</h2>
+        <div class="code-block"><pre><code>Router# terminal length 0    ! tampilkan output tanpa paging (--More--)
+</code></pre></div>
+      </section>
+      <section class="page" id="c-backup-upgrade" hidden>
+        <h1>Backup &amp; Upgrade</h1>
+        <h2 id="c-backup-upgrade--backup-restore-konfigurasi" class="sub">Backup &amp; Restore Konfigurasi</h2>
+        <div class="code-block"><pre><code>! Pilih salah satu tujuan backup: flash, TFTP, atau SCP
+Router# copy running-config flash:&lt;file-name&gt;
+Router# copy running-config tftp://&lt;server-ip&gt;/&lt;file-name&gt;
+Router# copy running-config scp://&lt;username&gt;@&lt;server-ip&gt;/&lt;file-name&gt;
+Router# copy tftp://&lt;server-ip&gt;/&lt;file-name&gt; running-config    ! MERGE ke running-config, bukan menimpa
+Router# copy flash:&lt;file-name&gt; startup-config    ! menimpa startup-config
+Router# configure replace flash:&lt;file-name&gt;    ! PERINGATAN: MENIMPA running-config sepenuhnya; backup dulu
+</code></pre></div>
+        <h2 id="c-backup-upgrade--upgrade-ios" class="sub">Upgrade IOS</h2>
+        <div class="code-block"><pre><code>Router# dir flash:
+Router# copy tftp://&lt;server-ip&gt;/&lt;image-file&gt; flash:
+Router# verify /md5 flash:&lt;image-file&gt;
+Router(config)# boot system flash:&lt;image-file&gt;    ! sintaks bergantung platform dan mode (bundle/install); cek dokumentasi image
+Router# reload
+</code></pre></div>
+        <h2 id="c-backup-upgrade--reset-konfigurasi" class="sub">Reset Konfigurasi</h2>
+        <div class="code-block"><pre><code>! PERINGATAN: menghapus seluruh konfigurasi tersimpan; running-config baru hilang setelah reload
+Router# erase startup-config
+Switch# delete flash:vlan.dat    ! khusus switch: hapus database VLAN
+Router# reload
+</code></pre></div>
       </section>
       <section class="page" id="c-1-6" hidden>
         <h1>IPv4 Addressing &amp; Subnetting</h1>
@@ -189,7 +264,8 @@ Router# show logging | include DUPADDR
         <div class="code-block"><pre><code>Router(config)# ipv6 unicast-routing
 </code></pre></div>
         <h2 id="c-1-8--konfigurasi-ipv6-address" class="sub">Konfigurasi IPv6 Address</h2>
-        <div class="code-block"><pre><code>Router(config-if)# ipv6 address &lt;ipv6-address&gt;/&lt;prefix-length&gt;
+        <div class="code-block"><pre><code>! Variasi cara pemberian alamat: manual, EUI-64, atau SLAAC (autoconfig)
+Router(config-if)# ipv6 address &lt;ipv6-address&gt;/&lt;prefix-length&gt;
 Router(config-if)# ipv6 address &lt;prefix&gt;/&lt;prefix-length&gt; eui-64
 Router(config-if)# ipv6 address autoconfig
 Router(config-if)# ipv6 enable
@@ -198,11 +274,6 @@ Router(config-if)# no ipv6 address &lt;ipv6-address&gt;/&lt;prefix-length&gt;
         <h2 id="c-1-8--link-local-address" class="sub">Link-Local Address</h2>
         <div class="code-block"><pre><code>Router(config-if)# ipv6 address &lt;link-local-address&gt; link-local
 </code></pre></div>
-        <h2 id="c-1-8--router-advertisement-flag-m-o" class="sub">Router Advertisement Flag (M / O)</h2>
-        <div class="code-block"><pre><code>Router(config-if)# ipv6 nd managed-config-flag    ! M flag = 1: klien memakai DHCPv6 stateful (alamat dari DHCPv6)
-Router(config-if)# ipv6 nd other-config-flag      ! O flag = 1: alamat via SLAAC, info lain (DNS) via DHCPv6 stateless
-</code></pre></div>
-        <p>Lihat konfigurasi server, client, dan relay di <a href="#c-dhcpv6">DHCPv6</a>.</p>
         <h2 id="c-1-8--verifikasi-umum" class="sub">Verifikasi Umum</h2>
         <div class="code-block"><pre><code>Router# show ipv6 interface brief
 Router# show ipv6 interface &lt;interface&gt;
@@ -210,9 +281,7 @@ Router# show ipv6 route connected
 Router# show ipv6 neighbors
 Router# show ipv6 routers
 Router# show running-config interface &lt;interface&gt;
-</code></pre></div>
-        <h2 id="c-1-8--debug-neighbor-discovery" class="sub">Debug IPv6 Neighbor Discovery</h2>
-        <div class="code-block"><pre><code>Router# debug ipv6 nd
+Router# debug ipv6 nd
 Router# undebug all
 </code></pre></div>
       </section>
@@ -249,7 +318,7 @@ Switch(config-if)# power inline never                    ! matikan PoE
         <div class="code-block"><pre><code>Switch(config-if)# auto qos voip cisco-phone    ! tersedia tergantung platform
 </code></pre></div>
         <h2 id="c-interface-configuration--reset-interface-ke-default" class="sub">Reset Interface ke Default</h2>
-        <div class="code-block"><pre><code>Switch(config)# default interface &lt;interface&gt;
+        <div class="code-block"><pre><code>Switch(config)# default interface &lt;interface&gt;    ! PERINGATAN: mengembalikan SEMUA konfigurasi interface ke default (termasuk IP dan description)
 </code></pre></div>
         <h2 id="c-interface-configuration--verifikasi-umum" class="sub">Verifikasi Umum</h2>
         <div class="code-block"><pre><code>Switch# show interfaces description
@@ -273,14 +342,13 @@ Switch(config)# no vlan &lt;vlan-id&gt;
         <h2 id="c-2-1--access-ports-data-and-voice" class="sub">Access Ports (Data and Voice)</h2>
         <div class="code-block"><pre><code>Switch(config-if)# switchport mode access
 Switch(config-if)# switchport access vlan &lt;vlan-id&gt;
+Switch(config-if)# switchport access vlan 1    ! kembalikan port ke default VLAN (VLAN 1)
 Switch(config-if)# switchport voice vlan &lt;vlan-id&gt;
 Switch(config-if)# switchport nonegotiate
 </code></pre></div>
-        <h2 id="c-2-1--default-vlan" class="sub">Default VLAN</h2>
-        <div class="code-block"><pre><code>Switch(config-if)# switchport access vlan 1
-</code></pre></div>
         <h2 id="c-2-2" class="sub">Trunk Ports</h2>
         <div class="code-block"><pre><code>Switch(config-if)# switchport mode trunk
+! PERINGATAN: tanpa &quot;add&quot;/&quot;remove&quot;, daftar VLAN yang diizinkan DITIMPA; bisa memutus koneksi jika perangkat diakses lewat trunk ini
 Switch(config-if)# switchport trunk allowed vlan &lt;vlan-list&gt;
 Switch(config-if)# switchport trunk allowed vlan add &lt;vlan-list&gt;
 Switch(config-if)# switchport trunk allowed vlan remove &lt;vlan-list&gt;
@@ -289,17 +357,20 @@ Switch(config-if)# switchport trunk allowed vlan remove &lt;vlan-list&gt;
         <div class="code-block"><pre><code>Switch(config-if)# switchport trunk encapsulation dot1q
 </code></pre></div>
         <h2 id="c-2-1--native-vlan" class="sub">Native VLAN</h2>
-        <div class="code-block"><pre><code>Switch(config-if)# switchport trunk native vlan &lt;vlan-id&gt;
+        <div class="code-block"><pre><code>! Catatan: native VLAN harus sama di kedua ujung trunk; jika tidak muncul pesan mismatch CDP dan trafik bisa bocor antar-VLAN
+Switch(config-if)# switchport trunk native vlan &lt;vlan-id&gt;
 </code></pre></div>
         <h2 id="c-2-1--intervlan-connectivity" class="sub">InterVLAN Connectivity</h2>
         <p><em>Router-on-a-Stick:</em></p>
-        <div class="code-block"><pre><code>Router(config)# interface &lt;interface&gt;.&lt;subinterface&gt;
+        <div class="code-block"><pre><code>! Catatan: interface fisik induk harus no shutdown (tanpa IP address); IP address hanya di subinterface
+Router(config)# interface &lt;interface&gt;.&lt;subinterface&gt;
 Router(config-subif)# encapsulation dot1Q &lt;vlan-id&gt;
-Router(config-subif)# encapsulation dot1Q &lt;vlan-id&gt; native    ! untuk subinterface native VLAN
+Router(config-subif)# encapsulation dot1Q &lt;vlan-id&gt; native    ! ATAU dengan kata kunci native untuk subinterface native VLAN (pilih salah satu)
 Router(config-subif)# ip address &lt;address&gt; &lt;mask&gt;
 </code></pre></div>
         <p><em>SVI (Multilayer Switch):</em></p>
-        <div class="code-block"><pre><code>Switch(config)# ip routing
+        <div class="code-block"><pre><code>! Catatan: ip routing wajib agar switch meneruskan trafik antar-VLAN; tanpa ini SVI hanya untuk manajemen
+Switch(config)# ip routing
 Switch(config)# interface vlan &lt;vlan-id&gt;
 Switch(config-if)# ip address &lt;address&gt; &lt;mask&gt;
 Switch(config-if)# no shutdown
@@ -307,7 +378,7 @@ Switch(config-if)# no shutdown
         <h2 id="c-2-1--svi-autostate" class="sub">SVI Autostate</h2>
         <div class="code-block"><pre><code>Switch(config-if)# switchport autostate exclude
 </code></pre></div>
-        <h2 id="c-2-1--default-gateway-switch-layer-2" class="sub">Manajemen Switch Layer 2 — Default Gateway</h2>
+        <h2 id="c-2-1--default-gateway-switch-layer-2" class="sub">Default Gateway (Switch Layer 2)</h2>
         <div class="code-block"><pre><code>Switch(config)# ip default-gateway &lt;ip-address&gt;
 </code></pre></div>
         <h2 id="c-2-1--verifikasi-umum" class="sub">Verifikasi Umum</h2>
@@ -368,24 +439,19 @@ Switch# show lldp interface
 Switch# show lldp entry &lt;device-name&gt;
 Switch# show lldp traffic
 </code></pre></div>
-        <h2 id="c-2-3--verifikasi-umum" class="sub">Verifikasi Umum</h2>
-        <div class="code-block"><pre><code>Switch# show run | include cdp
-Switch# show run | include lldp
-Switch# show run | section cdp
-Switch# show run | section lldp
-Switch# show running-config | include hostname    ! bandingkan hostname dengan Device ID tetangga
-</code></pre></div>
       </section>
       <section class="page" id="c-2-4" hidden>
         <h1>EtherChannel</h1>
         <h2 id="c-2-4--layer-2-etherchannel-konfigurasi-dasar" class="sub">Layer 2 EtherChannel — Konfigurasi Dasar</h2>
-        <div class="code-block"><pre><code>Switch(config)# interface range &lt;interface-range&gt;
+        <div class="code-block"><pre><code>! Catatan: semua anggota harus seragam (speed, duplex, mode switchport, VLAN/trunk); pakai interface range agar konfigurasinya sama
+Switch(config)# interface range &lt;interface-range&gt;
 Switch(config-if-range)# channel-group &lt;number&gt; mode &lt;active | passive | on&gt;
 Switch(config-if-range)# channel-protocol lacp
 </code></pre></div>
         <h2 id="c-2-4--layer-2-etherchannel-port-channel-interface" class="sub">Layer 2 EtherChannel — Port-Channel Interface</h2>
         <div class="code-block"><pre><code>Switch(config)# interface port-channel &lt;number&gt;
 Switch(config-if)# switchport mode trunk
+! PERINGATAN: tanpa &quot;add&quot;/&quot;remove&quot;, daftar VLAN yang diizinkan DITIMPA
 Switch(config-if)# switchport trunk allowed vlan &lt;vlan-list&gt;
 Switch(config-if)# switchport trunk native vlan &lt;vlan-id&gt;
 </code></pre></div>
@@ -399,12 +465,14 @@ Router(config-if)# no switchport
 Router(config-if)# ip address &lt;address&gt; &lt;mask&gt;
 </code></pre></div>
         <h2 id="c-2-4--lacp-mode" class="sub">LACP — Mode</h2>
-        <div class="code-block"><pre><code>mode active    ! inisiasi negosiasi LACP
+        <div class="code-block"><pre><code>! Pilih salah satu mode per sisi: active-active dan active-passive membentuk channel, passive-passive tidak; on hanya cocok dengan on
+mode active    ! inisiasi negosiasi LACP
 mode passive   ! menunggu negosiasi LACP
 mode on        ! manual, tanpa protokol negosiasi
 </code></pre></div>
         <h2 id="c-2-4--pagp-mode" class="sub">PAgP — Mode</h2>
-        <div class="code-block"><pre><code>mode desirable ! inisiasi negosiasi PAgP
+        <div class="code-block"><pre><code>! Pilih salah satu mode per sisi: desirable-desirable dan desirable-auto membentuk channel, auto-auto tidak
+mode desirable ! inisiasi negosiasi PAgP
 mode auto      ! menunggu negosiasi PAgP
 </code></pre></div>
         <h2 id="c-2-4--lacp-priority-load-balancing" class="sub">LACP — Priority &amp; Load Balancing</h2>
@@ -423,7 +491,6 @@ Switch# show interfaces &lt;interface&gt; etherchannel
 Switch# show lacp neighbor
 Switch# show lacp internal
 Switch# show lacp counters
-Switch# show run | include channel-group
 Switch# show run interface port-channel &lt;number&gt;
 </code></pre></div>
       </section>
@@ -433,27 +500,20 @@ Switch# show run interface port-channel &lt;number&gt;
         <div class="code-block"><pre><code>Switch(config)# spanning-tree mode rapid-pvst
 Switch(config)# spanning-tree vlan &lt;vlan-id&gt; priority &lt;0-61440&gt;
 </code></pre></div>
-        <h2 id="c-2-5--root-bridge-primary-secondary-port-names" class="sub">Root Bridge (Primary/Secondary) &amp; Port Names</h2>
+        <h2 id="c-2-5--root-bridge-primary-secondary" class="sub">Root Bridge (Primary/Secondary)</h2>
         <div class="code-block"><pre><code>Switch(config)# spanning-tree vlan &lt;vlan-id&gt; root primary
 Switch(config)# spanning-tree vlan &lt;vlan-id&gt; root secondary
-Switch# show spanning-tree vlan &lt;vlan-id&gt;
-Switch# show spanning-tree root
-</code></pre></div>
-        <h2 id="c-2-5--port-states-and-roles" class="sub">Port States and Roles</h2>
-        <div class="code-block"><pre><code>Switch# show spanning-tree interface &lt;interface&gt;
-Switch# show spanning-tree vlan &lt;vlan-id&gt;
-Switch# show spanning-tree summary
-Switch# show spanning-tree blockedports
 </code></pre></div>
         <h2 id="c-2-5--link-type-point-to-point" class="sub">Link Type (Point-to-Point)</h2>
         <div class="code-block"><pre><code>Switch(config-if)# spanning-tree link-type point-to-point
 </code></pre></div>
         <h2 id="c-2-5--portfast" class="sub">PortFast</h2>
-        <div class="code-block"><pre><code>Switch(config-if)# spanning-tree portfast
+        <div class="code-block"><pre><code>! Catatan: hanya untuk port ke end device; pasangkan dengan BPDU Guard agar port mati bila menerima BPDU
+Switch(config-if)# spanning-tree portfast
 Switch(config-if)# spanning-tree portfast trunk
 Switch(config)# spanning-tree portfast default
 Switch(config-if)# no spanning-tree portfast
-! IOS-XE terbaru menerima sintaks setara dengan kata kunci "edge"
+! IOS-XE terbaru menerima sintaks setara dengan kata kunci &quot;edge&quot;
 Switch(config-if)# spanning-tree portfast edge
 Switch(config-if)# spanning-tree portfast edge trunk
 Switch(config)# spanning-tree portfast edge default
@@ -478,14 +538,15 @@ Switch(config-if)# spanning-tree vlan &lt;vlan-id&gt; port-priority &lt;priority
         <h2 id="c-2-5--verifikasi-umum" class="sub">Verifikasi Umum</h2>
         <div class="code-block"><pre><code>Switch# show spanning-tree
 Switch# show spanning-tree vlan &lt;vlan-id&gt;
+Switch# show spanning-tree interface &lt;interface&gt;    ! role dan state port
 Switch# show spanning-tree interface &lt;interface&gt; detail
 Switch# show spanning-tree summary
 Switch# show spanning-tree root
 Switch# show spanning-tree bridge
 Switch# show spanning-tree active
+Switch# show spanning-tree blockedports    ! port yang diblok
 Switch# show spanning-tree inconsistentports
 Switch# show spanning-tree interface &lt;interface&gt; portfast
-Switch# show run | section spanning-tree
 </code></pre></div>
       </section>
       <section class="page" id="c-wireless-wlc-standalone-ap" hidden>
@@ -515,7 +576,8 @@ AP# show interfaces Dot11Radio0
 Router(config)# ipv6 route &lt;prefix&gt;/&lt;prefix-length&gt; &lt;next-hop-ipv6 | exit-interface&gt;
 </code></pre></div>
         <h2 id="c-3-3--default-route" class="sub">Default Route</h2>
-        <div class="code-block"><pre><code>Router(config)# ip route 0.0.0.0 0.0.0.0 &lt;next-hop-ip&gt;
+        <div class="code-block"><pre><code>! Pilih salah satu bentuk (next-hop atau exit-interface); keduanya sekaligus menjadi dua route berbeda
+Router(config)# ip route 0.0.0.0 0.0.0.0 &lt;next-hop-ip&gt;
 Router(config)# ip route 0.0.0.0 0.0.0.0 &lt;exit-interface&gt;
 Router(config)# ipv6 route ::/0 &lt;next-hop-ipv6&gt;
 Router(config)# ipv6 route ::/0 &lt;exit-interface&gt;
@@ -533,7 +595,8 @@ Router(config)# ipv6 route &lt;network-prefix&gt;/&lt;prefix-length&gt; &lt;next
 Router(config)# ipv6 route &lt;host-ipv6&gt;/128 &lt;next-hop-ipv6&gt;
 </code></pre></div>
         <h2 id="c-3-3--floating-static" class="sub">Floating Static</h2>
-        <div class="code-block"><pre><code>Router(config)# ip route &lt;network-address&gt; &lt;subnet-mask&gt; &lt;next-hop-ip&gt; &lt;administrative-distance&gt;
+        <div class="code-block"><pre><code>! Catatan: AD harus LEBIH BESAR dari route utama (static = 1, OSPF = 110)
+Router(config)# ip route &lt;network-address&gt; &lt;subnet-mask&gt; &lt;next-hop-ip&gt; &lt;administrative-distance&gt;
 Router(config)# ipv6 route &lt;prefix&gt;/&lt;prefix-length&gt; &lt;next-hop-ipv6&gt; &lt;administrative-distance&gt;
 </code></pre></div>
         <h2 id="c-3-3--verifikasi-umum" class="sub">Verifikasi Umum</h2>
@@ -542,9 +605,6 @@ Router# show ip route static
 Router# show ipv6 route
 Router# show ipv6 route static
 Router# show ipv6 route &lt;ipv6-address&gt;
-Router# show run | section ip route
-Router# show run | include ip route
-Router# show run | include ipv6 route
 </code></pre></div>
       </section>
       <section class="page" id="c-3-4" hidden>
@@ -561,43 +621,58 @@ Router(config-router)# no passive-interface &lt;interface&gt;
         <div class="code-block"><pre><code>Router(config-if)# ip ospf &lt;process-id&gt; area &lt;area-id&gt;
 </code></pre></div>
         <h2 id="c-3-4--neighbor-adjacencies" class="sub">Neighbor Adjacencies</h2>
-        <div class="code-block"><pre><code>Router(config-if)# ip ospf hello-interval &lt;seconds&gt;
+        <div class="code-block"><pre><code>! Catatan: hello/dead interval harus sama di kedua sisi; tipe network juga sebaiknya sama (mismatch bisa membuat route tidak lengkap)
+Router(config-if)# ip ospf hello-interval &lt;seconds&gt;
 Router(config-if)# ip ospf dead-interval &lt;seconds&gt;
-Router# show ip ospf neighbor
-Router# show ip ospf neighbor detail
-Router# show ip protocols
 </code></pre></div>
         <h2 id="c-3-4--point-to-point" class="sub">Point-to-Point</h2>
         <div class="code-block"><pre><code>Router(config-if)# ip ospf network point-to-point
-Router# show ip ospf interface &lt;interface&gt;
 </code></pre></div>
         <h2 id="c-3-4--broadcast-dr-bdr-selection" class="sub">Broadcast (DR/BDR Selection)</h2>
         <div class="code-block"><pre><code>Router(config-if)# ip ospf network broadcast
 Router(config-if)# ip ospf priority &lt;0-255&gt;
-Router# show ip ospf neighbor
-Router# show ip ospf interface &lt;interface&gt;
 </code></pre></div>
         <h2 id="c-3-4--router-id" class="sub">Router ID</h2>
         <div class="code-block"><pre><code>Router(config-router)# router-id &lt;A.B.C.D&gt;
+Router# clear ip ospf process    ! PERINGATAN: me-reset semua adjacency OSPF; trafik terputus sesaat
 </code></pre></div>
-        <div class="code-block"><pre><code>Router# show ip ospf
-Router# show ip protocols
-Router# show ip ospf | include Router ID
-Router# show ip protocols | include Router ID
+        <h2 id="c-3-4--default-route-propagation" class="sub">Default Route Propagation</h2>
+        <div class="code-block"><pre><code>Router(config-router)# default-information originate    ! hanya jika router sudah punya default route (pilih salah satu dengan baris berikutnya)
+Router(config-router)# default-information originate always    ! meski router tidak punya default route sendiri
+</code></pre></div>
+        <h2 id="c-3-4--reference-bandwidth-cost" class="sub">Reference Bandwidth &amp; Cost</h2>
+        <div class="code-block"><pre><code>Router(config-router)# auto-cost reference-bandwidth &lt;mbps&gt;    ! default 100 Mbps; samakan di semua router dalam satu domain OSPF (mis. 100000 = 100 Gbps)
+Router(config-if)# ip ospf cost &lt;cost&gt;
+</code></pre></div>
+        <h2 id="c-3-4--authentication-md5" class="sub">Authentication (MD5)</h2>
+        <div class="code-block"><pre><code>! Kedua sisi neighbor harus memakai key-id dan key yang sama; jika tidak, adjacency putus
+Router(config-if)# ip ospf authentication message-digest
+Router(config-if)# ip ospf message-digest-key &lt;key-id&gt; md5 &lt;key&gt;
+Router(config-router)# area &lt;area-id&gt; authentication message-digest    ! alternatif: aktifkan untuk seluruh area (key tetap di interface)
+</code></pre></div>
+        <h2 id="c-3-4--authentication-sha-key-chain" class="sub">Authentication (SHA — Key Chain)</h2>
+        <div class="code-block"><pre><code>! Alternatif dari blok MD5: pilih salah satu per interface
+Router(config)# key chain &lt;key-chain-name&gt;
+Router(config-keychain)# key &lt;key-id&gt;
+Router(config-keychain-key)# key-string &lt;key&gt;
+Router(config-keychain-key)# cryptographic-algorithm hmac-sha-256
+Router(config-if)# ip ospf authentication key-chain &lt;key-chain-name&gt;
 </code></pre></div>
         <h2 id="c-3-4--verifikasi-umum" class="sub">Verifikasi Umum</h2>
-        <div class="code-block"><pre><code>Router# show ip route ospf
+        <div class="code-block"><pre><code>Router# show ip ospf neighbor
+Router# show ip ospf neighbor detail
+Router# show ip route ospf
 Router# show ip ospf database
 Router# show ip ospf interface brief
-Router# show run | section ospf
-</code></pre></div>
-        <h2 id="c-3-4--debug-ospfv2" class="sub">Debug OSPFv2</h2>
-        <div class="code-block"><pre><code>Router# debug ip ospf adj
+Router# show ip ospf interface &lt;interface&gt;
+Router# show ip ospf
+Router# show ip ospf | include Router ID
+Router# show ip protocols
+Router# show ip protocols | include Router ID
+Router# show key chain
+Router# debug ip ospf adj
 Router# debug ip ospf hello
 Router# undebug all
-</code></pre></div>
-        <h2 id="c-3-4--reset-proses-ospfv2" class="sub">Reset Proses OSPFv2</h2>
-        <div class="code-block"><pre><code>Router# clear ip ospf process
 </code></pre></div>
       </section>
       <section class="page" id="c-ospfv3-single-area" hidden>
@@ -629,25 +704,23 @@ Router(config-if)# ospfv3 network point-to-point       ! sintaks address-family
         <h2 id="c-ospfv3-single-area--broadcast-dr-bdr-selection" class="sub">Broadcast (DR/BDR Selection)</h2>
         <div class="code-block"><pre><code>Router(config-if)# ipv6 ospf priority &lt;0-255&gt;    ! sintaks klasik
 Router(config-if)# ospfv3 priority &lt;0-255&gt;       ! sintaks address-family
+Router# clear ipv6 ospf process    ! PERINGATAN: me-reset semua adjacency OSPFv3
 </code></pre></div>
         <h2 id="c-ospfv3-single-area--router-id" class="sub">Router ID</h2>
-        <div class="code-block"><pre><code>Router# show ipv6 ospf | include Router ID
+        <div class="code-block"><pre><code>! Catatan: router-id diatur di Konfigurasi Dasar; reset proses agar perubahan berlaku
+Router# clear ipv6 ospf process    ! PERINGATAN: me-reset semua adjacency OSPFv3
 </code></pre></div>
         <h2 id="c-ospfv3-single-area--verifikasi-umum" class="sub">Verifikasi Umum</h2>
         <div class="code-block"><pre><code>Router# show ipv6 ospf neighbor
 Router# show ipv6 ospf interface brief
 Router# show ipv6 ospf interface &lt;interface&gt;
 Router# show ipv6 ospf
+Router# show ipv6 ospf | include Router ID
 Router# show ipv6 route ospf
 Router# show ospfv3 neighbor      ! untuk sintaks address-family
 Router# show ospfv3 interface     ! untuk sintaks address-family
-</code></pre></div>
-        <h2 id="c-ospfv3-single-area--debug-ospfv3" class="sub">Debug OSPFv3</h2>
-        <div class="code-block"><pre><code>Router# debug ipv6 ospf adj
+Router# debug ipv6 ospf adj
 Router# undebug all
-</code></pre></div>
-        <h2 id="c-ospfv3-single-area--reset-proses-ospfv3" class="sub">Reset Proses OSPFv3</h2>
-        <div class="code-block"><pre><code>Router# clear ipv6 ospf process
 </code></pre></div>
       </section>
       <section class="page" id="c-3-5" hidden>
@@ -655,6 +728,7 @@ Router# undebug all
         <h2 id="c-3-5--hsrp-hot-standby-router-protocol" class="sub">HSRP (Hot Standby Router Protocol)</h2>
         <div class="code-block"><pre><code>Router(config-if)# standby &lt;group-number&gt; ip &lt;virtual-ip&gt;
 Router(config-if)# standby &lt;group-number&gt; priority &lt;0-255&gt;
+! Catatan: tanpa preempt, router berprioritas lebih tinggi tidak merebut kembali peran Active setelah pulih
 Router(config-if)# standby &lt;group-number&gt; preempt
 Router(config-if)# standby &lt;group-number&gt; timers &lt;hello&gt; &lt;hold&gt;
 Router(config-if)# standby version 2
@@ -685,7 +759,8 @@ Router# show running-config interface &lt;interface&gt;
       <section class="page" id="c-4-1" hidden>
         <h1>NAT</h1>
         <h2 id="c-4-1--konfigurasi-interface-inside-outside" class="sub">Konfigurasi Interface (Inside/Outside)</h2>
-        <div class="code-block"><pre><code>Router(config)# interface &lt;interface&gt;
+        <div class="code-block"><pre><code>! Catatan: tandai interface inside/outside dulu; ACL pada NAT hanya memilih trafik yang ditranslasi, bukan memfilter
+Router(config)# interface &lt;interface&gt;
 Router(config-if)# ip nat inside
 
 Router(config)# interface &lt;interface&gt;
@@ -697,12 +772,13 @@ Router(config)# no ip nat inside source static &lt;inside-local-ip&gt; &lt;insid
 </code></pre></div>
         <h2 id="c-4-1--dynamic-nat-pool" class="sub">Dynamic NAT (Pool)</h2>
         <div class="code-block"><pre><code>Router(config)# ip nat pool &lt;pool-name&gt; &lt;start-ip&gt; &lt;end-ip&gt; netmask &lt;subnet-mask&gt;
-Router(config)# ip nat pool &lt;pool-name&gt; &lt;start-ip&gt; &lt;end-ip&gt; prefix-length &lt;length&gt;    ! alternatif pengganti netmask
+Router(config)# ip nat pool &lt;pool-name&gt; &lt;start-ip&gt; &lt;end-ip&gt; prefix-length &lt;length&gt;    ! alternatif pengganti netmask (pilih salah satu dengan baris di atasnya)
 Router(config)# access-list &lt;acl-number&gt; permit &lt;source-network&gt; &lt;wildcard-mask&gt;
 Router(config)# ip nat inside source list &lt;acl-number&gt; pool &lt;pool-name&gt;
 </code></pre></div>
         <h2 id="c-4-1--nat-overload-pat" class="sub">NAT Overload / PAT</h2>
-        <div class="code-block"><pre><code>Router(config)# ip nat inside source list &lt;acl-number&gt; pool &lt;pool-name&gt; overload
+        <div class="code-block"><pre><code>! Pilih salah satu: pakai pool alamat ATAU alamat interface outside
+Router(config)# ip nat inside source list &lt;acl-number&gt; pool &lt;pool-name&gt; overload
 Router(config)# ip nat inside source list &lt;acl-number&gt; interface &lt;interface&gt; overload
 </code></pre></div>
         <h2 id="c-4-1--static-pat-port-forwarding" class="sub">Static PAT / Port Forwarding</h2>
@@ -712,17 +788,11 @@ Router(config)# ip nat inside source list &lt;acl-number&gt; interface &lt;inter
         <div class="code-block"><pre><code>Router# show ip nat translations
 Router# show ip nat translations verbose
 Router# show ip nat statistics
-Router# show run | include ip nat
-Router# show run | section ip nat
-</code></pre></div>
-        <h2 id="c-4-1--debug-nat" class="sub">Debug NAT</h2>
-        <div class="code-block"><pre><code>Router# debug ip nat
+Router# clear ip nat translation *    ! PERINGATAN: menghapus semua translasi aktif; sesi yang sedang berjalan terputus
+Router# clear ip nat statistics
+Router# debug ip nat
 Router# debug ip nat detailed
 Router# undebug all
-</code></pre></div>
-        <h2 id="c-4-1--hapus-translasi-dan-statistik" class="sub">Hapus Translasi dan Statistik NAT</h2>
-        <div class="code-block"><pre><code>Router# clear ip nat translation *
-Router# clear ip nat statistics
 </code></pre></div>
       </section>
       <section class="page" id="c-4-2" hidden>
@@ -755,16 +825,48 @@ Router# show ntp associations detail
 Router# show ntp status
 Router# show clock
 Router# show clock detail
-Router# show run | include ntp
-Router# show run | section ntp
+Router# debug ntp all
 </code></pre></div>
-        <h2 id="c-4-2--debug-ntp" class="sub">Debug NTP</h2>
-        <div class="code-block"><pre><code>Router# debug ntp all
-Router# undebug all
+      </section>
+      <section class="page" id="c-snmp" hidden>
+        <h1>SNMP</h1>
+        <h2 id="c-snmp--snmpv2c" class="sub">SNMPv2c</h2>
+        <div class="code-block"><pre><code>Router(config)# snmp-server community &lt;community-string&gt; &lt;ro | rw&gt;    ! hindari rw: memungkinkan perubahan konfigurasi via SNMP
+Router(config)# snmp-server community &lt;community-string&gt; ro &lt;acl-number | acl-name&gt;    ! versi dengan pembatasan sumber query via ACL (menggantikan baris di atasnya untuk community yang sama)
+</code></pre></div>
+        <h2 id="c-snmp--snmpv3" class="sub">SNMPv3</h2>
+        <div class="code-block"><pre><code>Router(config)# snmp-server group &lt;group-name&gt; v3 priv
+Router(config)# snmp-server user &lt;username&gt; &lt;group-name&gt; v3 auth sha &lt;auth-password&gt; priv aes 128 &lt;priv-password&gt;
+</code></pre></div>
+        <h2 id="c-snmp--informasi-perangkat-trap" class="sub">Informasi Perangkat &amp; Trap</h2>
+        <div class="code-block"><pre><code>Router(config)# snmp-server location &lt;text&gt;
+Router(config)# snmp-server contact &lt;text&gt;
+Router(config)# snmp-server enable traps
+Router(config)# snmp-server host &lt;nms-ip&gt; version 2c &lt;community-string&gt;    ! SNMPv2c
+Router(config)# snmp-server host &lt;nms-ip&gt; version 3 priv &lt;username&gt;    ! SNMPv3
+</code></pre></div>
+        <h2 id="c-snmp--verifikasi-umum" class="sub">Verifikasi Umum</h2>
+        <div class="code-block"><pre><code>Router# show snmp
+Router# show snmp community
+Router# show snmp group
+Router# show snmp user
+Router# show snmp host
+</code></pre></div>
+      </section>
+      <section class="page" id="c-syslog" hidden>
+        <h1>Syslog</h1>
+        <h2 id="c-logging--konfigurasi-logging" class="sub">Konfigurasi Logging</h2>
+        <div class="code-block"><pre><code>Router(config)# service timestamps log datetime msec localtime show-timezone
+Router(config)# service timestamps debug datetime msec
+Router(config)# logging buffered &lt;size&gt; &lt;severity&gt;
+Router(config)# logging console &lt;severity&gt;
+Router(config)# logging monitor &lt;severity&gt;
+Router(config)# logging host &lt;ip-address&gt;
+Router(config)# logging source-interface &lt;interface&gt;
 </code></pre></div>
       </section>
       <section class="page" id="c-4-3" hidden>
-        <h1>DHCPv4</h1>
+        <h1>DHCP</h1>
         <h2 id="c-4-3--dhcp-server-pool-configuration" class="sub">DHCP Server — Pool Configuration</h2>
         <div class="code-block"><pre><code>Router(config)# ip dhcp pool &lt;pool-name&gt;
 Router(dhcp-config)# network &lt;network-address&gt; &lt;subnet-mask&gt;
@@ -773,7 +875,7 @@ Router(dhcp-config)# dns-server &lt;ip-address&gt;
 Router(dhcp-config)# dns-server &lt;ip-address-1&gt; &lt;ip-address-2&gt;    ! beberapa DNS server dalam satu baris
 Router(dhcp-config)# domain-name &lt;domain-name&gt;
 Router(dhcp-config)# lease &lt;days&gt; &lt;hours&gt; &lt;minutes&gt;
-Router(dhcp-config)# lease infinite
+Router(dhcp-config)# lease infinite    ! ATAU tanpa batas waktu (pilih salah satu dengan baris di atasnya)
 </code></pre></div>
         <h2 id="c-4-3--dhcp-server-option-43-ap-lightweight" class="sub">DHCP Server — Option 43 (AP Lightweight)</h2>
         <div class="code-block"><pre><code>! Format hex: F1 + panjang (4 x jumlah WLC) + IP WLC dalam hex
@@ -781,51 +883,14 @@ Router(dhcp-config)# lease infinite
 Router(dhcp-config)# option 43 hex &lt;hex-string&gt;
 </code></pre></div>
         <h2 id="c-4-3--dhcp-server-exclude-address" class="sub">DHCP Server — Exclude Address</h2>
-        <div class="code-block"><pre><code>Router(config)# ip dhcp excluded-address &lt;start-ip&gt; &lt;end-ip&gt;
+        <div class="code-block"><pre><code>! Catatan: exclude alamat statis (gateway, server, printer) agar tidak dibagikan; atur sebelum klien meminta alamat
+Router(config)# ip dhcp excluded-address &lt;start-ip&gt; &lt;end-ip&gt;
 </code></pre></div>
         <h2 id="c-4-3--dhcp-server-enable-disable" class="sub">DHCP Server — Enable/Disable</h2>
         <div class="code-block"><pre><code>Router(config)# service dhcp
 Router(config)# no service dhcp
 </code></pre></div>
-        <h2 id="c-4-6" class="sub">DHCP Client</h2>
-        <div class="code-block"><pre><code>Router(config-if)# ip address dhcp
-</code></pre></div>
-        <h2 id="c-4-3--dhcp-client-renew-release" class="sub">DHCP Client — Renew &amp; Release</h2>
-        <div class="code-block"><pre><code>Router# renew dhcp &lt;interface&gt;
-Router# release dhcp &lt;interface&gt;
-</code></pre></div>
-        <h2 id="c-4-3--dhcp-relay" class="sub">DHCP Relay</h2>
-        <div class="code-block"><pre><code>Router(config-if)# ip helper-address &lt;dhcp-server-ip&gt;
-</code></pre></div>
-        <h2 id="c-5-7--dhcp-relay-trust-option-82" class="sub">DHCP Relay — Trust Option 82</h2>
-        <div class="code-block"><pre><code>Router(config-if)# ip dhcp relay information trusted
-</code></pre></div>
-        <h2 id="c-4-3--verifikasi-umum" class="sub">Verifikasi Umum</h2>
-        <div class="code-block"><pre><code>Router# show ip dhcp binding
-Router# show ip dhcp pool
-Router# show ip dhcp pool &lt;pool-name&gt;
-Router# show ip dhcp conflict
-Router# show ip dhcp server statistics
-Router# show dhcp lease
-Router# show ip interface &lt;interface&gt; | include Helper
-Router# show run | include ip helper-address
-Router# show run | section dhcp
-</code></pre></div>
-        <h2 id="c-4-3--debug-dhcpv4" class="sub">Debug DHCPv4</h2>
-        <div class="code-block"><pre><code>Router# debug ip dhcp server events
-Router# debug ip dhcp server packet
-Router# debug dhcp detail
-Router# undebug all
-</code></pre></div>
-        <h2 id="c-4-3--hapus-binding-dan-catatan-konflik" class="sub">Hapus Binding dan Catatan Konflik DHCPv4</h2>
-        <div class="code-block"><pre><code>Router# clear ip dhcp conflict *
-Router# clear ip dhcp binding *
-</code></pre></div>
-      </section>
-      <section class="page" id="c-dhcpv6" hidden>
-        <h1>DHCPv6</h1>
-        <p>Lihat pengaturan <a href="#c-1-8--router-advertisement-flag-m-o">Router Advertisement Flag (M / O)</a> di topik IPv6 Addressing &amp; Prefix.</p>
-        <h2 id="c-1-8--dhcpv6-server" class="sub">DHCPv6 Server</h2>
+        <h2 id="c-dhcpv6" class="sub">DHCPv6 Server</h2>
         <div class="code-block"><pre><code>Router(config)# ipv6 dhcp pool &lt;pool-name&gt;
 Router(config-dhcpv6)# address prefix &lt;prefix&gt;/&lt;prefix-length&gt;
 Router(config-dhcpv6)# dns-server &lt;ipv6-address&gt;
@@ -834,88 +899,87 @@ Router(config-dhcpv6)# domain-name &lt;domain-name&gt;
 Router(config)# interface &lt;interface&gt;
 Router(config-if)# ipv6 dhcp server &lt;pool-name&gt;
 </code></pre></div>
-        <h2 id="c-dhcpv6--client" class="sub">DHCPv6 Client</h2>
-        <div class="code-block"><pre><code>Router(config-if)# ipv6 address dhcp
+        <h2 id="c-1-8--router-advertisement-flag-m-o" class="sub">Router Advertisement Flag (M / O)</h2>
+        <div class="code-block"><pre><code>Router(config-if)# ipv6 nd managed-config-flag    ! M flag = 1: klien memakai DHCPv6 stateful (alamat dari DHCPv6)
+Router(config-if)# ipv6 nd other-config-flag      ! O flag = 1: alamat via SLAAC, info lain (DNS) via DHCPv6 stateless
 </code></pre></div>
-        <h2 id="c-dhcpv6--relay" class="sub">DHCPv6 Relay</h2>
-        <div class="code-block"><pre><code>Router(config-if)# ipv6 dhcp relay destination &lt;ipv6-address&gt;
+        <h2 id="c-4-6" class="sub">DHCP Client</h2>
+        <div class="code-block"><pre><code>Router(config-if)# ip address dhcp
+Router(config-if)# ipv6 address dhcp
 </code></pre></div>
-        <h2 id="c-dhcpv6--verifikasi" class="sub">Verifikasi DHCPv6</h2>
-        <div class="code-block"><pre><code>Router# show ipv6 dhcp pool
+        <h2 id="c-4-3--dhcp-client-renew-release" class="sub">DHCP Client — Renew &amp; Release</h2>
+        <div class="code-block"><pre><code>Router# renew dhcp &lt;interface&gt;
+Router# release dhcp &lt;interface&gt;
+</code></pre></div>
+        <h2 id="c-4-3--dhcp-relay" class="sub">DHCP Relay</h2>
+        <div class="code-block"><pre><code>! Catatan: pasang di interface yang menghadap KLIEN (mis. SVI/subinterface VLAN klien), bukan yang menghadap server
+Router(config-if)# ip helper-address &lt;dhcp-server-ip&gt;
+Router(config-if)# ipv6 dhcp relay destination &lt;ipv6-address&gt;
+</code></pre></div>
+        <h2 id="c-4-3--verifikasi-umum" class="sub">Verifikasi Umum</h2>
+        <div class="code-block"><pre><code>Router# show ip dhcp binding
+Router# show ip dhcp pool
+Router# show ip dhcp pool &lt;pool-name&gt;
+Router# show ip dhcp conflict
+Router# show ip dhcp server statistics
+Router# show dhcp lease
+Router# show ipv6 dhcp pool
 Router# show ipv6 dhcp binding
 Router# show ipv6 dhcp interface
-</code></pre></div>
-        <h2 id="c-dhcpv6--debug" class="sub">Debug DHCPv6</h2>
-        <div class="code-block"><pre><code>Router# debug ipv6 dhcp detail
+Router# clear ip dhcp conflict *
+Router# clear ip dhcp binding *    ! PERINGATAN: menghapus semua lease; klien bisa menerima alamat berbeda atau bentrok
+Router# debug ip dhcp server events
+Router# debug ip dhcp server packet
+Router# debug dhcp detail
+Router# debug ipv6 dhcp detail
 Router# undebug all
-</code></pre></div>
-      </section>
-      <section class="page" id="c-4-8" hidden>
-        <h1>SSH</h1>
-        <h2 id="c-4-8--prasyarat" class="sub">Prasyarat</h2>
-        <div class="code-block"><pre><code>Router(config)# hostname &lt;hostname&gt;
-Router(config)# ip domain-name &lt;domain-name&gt;
-Router(config)# ip domain name &lt;domain-name&gt;    ! sintaks IOS-XE modern (setara dengan ip domain-name)
-Router(config)# username &lt;username&gt; privilege &lt;level&gt; secret &lt;password&gt;
-Router(config)# crypto key generate rsa
-Router(config)# crypto key generate rsa modulus &lt;bits&gt;
-</code></pre></div>
-        <h2 id="c-4-8--konfigurasi-ssh" class="sub">Konfigurasi SSH</h2>
-        <div class="code-block"><pre><code>Router(config)# ip ssh version 2
-Router(config)# ip ssh time-out &lt;seconds&gt;
-Router(config)# ip ssh authentication-retries &lt;number&gt;
-</code></pre></div>
-        <h2 id="c-4-8--konfigurasi-vty-lines" class="sub">Konfigurasi VTY Lines</h2>
-        <div class="code-block"><pre><code>Router(config)# line vty 0 15
-Router(config-line)# transport input ssh
-Router(config-line)# transport input ssh telnet
-Router(config-line)# login local
-Router(config-line)# exec-timeout &lt;minutes&gt; &lt;seconds&gt;
-</code></pre></div>
-        <h2 id="c-4-8--menghapus-rsa-key" class="sub">Menghapus RSA Key</h2>
-        <div class="code-block"><pre><code>Router(config)# crypto key zeroize rsa
-</code></pre></div>
-        <h2 id="c-4-8--verifikasi-umum" class="sub">Verifikasi Umum</h2>
-        <div class="code-block"><pre><code>Router# show ip ssh
-Router# show ssh
-Router# show crypto key mypubkey rsa
-Router# show run | include ip ssh
-Router# show run | section line vty
+Router# show ip interface &lt;interface&gt; | include Helper
 </code></pre></div>
       </section>
       <section class="page" id="c-5-3" hidden>
-        <h1>Device Access Control</h1>
+        <h1>Device Access Control &amp; SSH</h1>
         <h2 id="c-5-3--enable-password-secret" class="sub">Enable Password / Secret</h2>
-        <div class="code-block"><pre><code>Router(config)# enable password &lt;password&gt;
-Router(config)# enable secret &lt;password&gt;
+        <div class="code-block"><pre><code>Router(config)# enable secret &lt;password&gt;
 Router(config)# enable algorithm-type scrypt secret &lt;password&gt;    ! alternatif IOS-XE modern
 Router(config)# no enable password
 </code></pre></div>
         <h2 id="c-5-3--console-line" class="sub">Console Line</h2>
         <div class="code-block"><pre><code>Router(config)# line console 0
-Router(config-line)# password &lt;password&gt;
-Router(config-line)# login
 Router(config-line)# exec-timeout &lt;minutes&gt; &lt;seconds&gt;
 Router(config-line)# logging synchronous
 </code></pre></div>
         <h2 id="c-5-3--vty-line" class="sub">VTY Line</h2>
         <div class="code-block"><pre><code>Router(config)# line vty 0 15
-Router(config-line)# password &lt;password&gt;
-Router(config-line)# login
+Router(config-line)# transport input ssh
 Router(config-line)# login local
 Router(config-line)# exec-timeout &lt;minutes&gt; &lt;seconds&gt;
 </code></pre></div>
         <h2 id="c-5-3--aux-line" class="sub">AUX Line</h2>
         <div class="code-block"><pre><code>Router(config)# line aux 0
-Router(config-line)# password &lt;password&gt;
-Router(config-line)# login
 Router(config-line)# no exec
 </code></pre></div>
         <h2 id="c-5-3--local-username-database" class="sub">Local Username Database</h2>
-        <div class="code-block"><pre><code>Router(config)# username &lt;username&gt; password &lt;password&gt;
+        <div class="code-block"><pre><code>! Pilih salah satu bentuk per user: secret biasa, dengan privilege, atau dengan algorithm-type scrypt
 Router(config)# username &lt;username&gt; secret &lt;password&gt;
 Router(config)# username &lt;username&gt; privilege &lt;level&gt; secret &lt;password&gt;
 Router(config)# username &lt;username&gt; privilege &lt;level&gt; algorithm-type scrypt secret &lt;password&gt;    ! alternatif IOS-XE modern
+</code></pre></div>
+        <h2 id="c-4-8" class="sub">SSH — Prasyarat</h2>
+        <div class="code-block"><pre><code>! Catatan: key RSA butuh hostname selain default dan domain name; SSHv2 butuh modulus minimal 768 bit (disarankan 2048)
+! Catatan: user lokal untuk login ada di blok Local Username Database (VTY memakai login local)
+Router(config)# hostname &lt;hostname&gt;
+Router(config)# ip domain-name &lt;domain-name&gt;
+Router(config)# ip domain name &lt;domain-name&gt;    ! sintaks IOS-XE modern (setara dengan ip domain-name)
+Router(config)# crypto key generate rsa
+Router(config)# crypto key generate rsa modulus &lt;bits&gt;    ! ATAU langsung tentukan modulus (pilih salah satu dengan baris di atasnya)
+</code></pre></div>
+        <h2 id="c-4-8--konfigurasi-ssh" class="sub">SSH — Konfigurasi</h2>
+        <div class="code-block"><pre><code>Router(config)# ip ssh version 2
+Router(config)# ip ssh time-out &lt;seconds&gt;
+Router(config)# ip ssh authentication-retries &lt;number&gt;
+</code></pre></div>
+        <h2 id="c-4-8--menghapus-rsa-key" class="sub">SSH — Menghapus RSA Key</h2>
+        <div class="code-block"><pre><code>Router(config)# crypto key zeroize rsa    ! PERINGATAN: menghapus semua RSA key; SSH berhenti berfungsi sampai key dibuat ulang
 </code></pre></div>
         <h2 id="c-5-3--password-encryption" class="sub">Password Encryption</h2>
         <div class="code-block"><pre><code>Router(config)# service password-encryption
@@ -927,25 +991,44 @@ Router(config)# enable secret level &lt;level&gt; &lt;password&gt;
 Router# enable &lt;level&gt;
 Router# disable
 </code></pre></div>
+        <h2 id="c-5-3--login-protection" class="sub">Login Protection</h2>
+        <div class="code-block"><pre><code>! PERINGATAN: setelah batas percobaan gagal, semua login (termasuk admin) diblokir sementara; uji dulu lewat console
+Router(config)# login block-for &lt;seconds&gt; attempts &lt;tries&gt; within &lt;seconds&gt;
+Router(config)# login on-failure log
+Router(config)# login on-success log
+</code></pre></div>
+        <h2 id="c-5-3--password-policy" class="sub">Password Policy</h2>
+        <div class="code-block"><pre><code>Router(config)# security passwords min-length &lt;length&gt;
+</code></pre></div>
+        <h2 id="c-5-3--http-https-server" class="sub">HTTP/HTTPS Server</h2>
+        <div class="code-block"><pre><code>Router(config)# no ip http server    ! nonaktifkan HTTP (plaintext)
+Router(config)# no ip http secure-server    ! nonaktifkan HTTPS juga jika WebUI/RESTCONF tidak dipakai
+Router(config)# ip http secure-server    ! ATAU aktifkan HTTPS jika WebUI/RESTCONF dibutuhkan (jangan bersama baris di atasnya)
+</code></pre></div>
         <h2 id="c-5-3--verifikasi-umum" class="sub">Verifikasi Umum</h2>
         <div class="code-block"><pre><code>Router# show running-config
-Router# show run | section line
-Router# show run | include password
 Router# show privilege
 Router# show users
 Router# show sessions
+Router# show login
+Router# show login failures
+Router# show ip http server status
+Router# show ip ssh
+Router# show ssh
+Router# show crypto key mypubkey rsa
 </code></pre></div>
       </section>
       <section class="page" id="c-5-6" hidden>
         <h1>Access Control List</h1>
         <h2 id="c-5-6--standard-numbered-acl" class="sub">Standard Numbered ACL</h2>
-        <div class="code-block"><pre><code>Router(config)# access-list &lt;1-99&gt; remark &lt;text&gt;
+        <div class="code-block"><pre><code>! Catatan: access-list &lt;nomor&gt; selalu menambah entri di akhir; untuk menyisipkan atau menghapus per baris pakai ACL bernama + sequence number
+Router(config)# access-list &lt;1-99&gt; remark &lt;text&gt;
 Router(config)# access-list &lt;1-99&gt; permit &lt;source&gt; &lt;wildcard-mask&gt;
 Router(config)# access-list &lt;1-99&gt; deny &lt;source&gt; &lt;wildcard-mask&gt;
 Router(config)# access-list &lt;1-99&gt; permit host &lt;source-ip&gt;
 Router(config)# access-list &lt;1-99&gt; permit any
 Router(config)# access-list &lt;1-99&gt; deny any log
-Router(config)# no access-list &lt;1-99&gt;
+Router(config)# no access-list &lt;1-99&gt;    ! menghapus SELURUH ACL
 </code></pre></div>
         <h2 id="c-5-6--extended-numbered-acl" class="sub">Extended Numbered ACL</h2>
         <div class="code-block"><pre><code>Router(config)# access-list &lt;100-199&gt; remark &lt;text&gt;
@@ -954,7 +1037,7 @@ Router(config)# access-list &lt;100-199&gt; deny &lt;protocol&gt; &lt;source&gt;
 Router(config)# access-list &lt;100-199&gt; permit tcp any any eq 80
 Router(config)# access-list &lt;100-199&gt; permit icmp &lt;source&gt; &lt;wildcard&gt; &lt;destination&gt; &lt;wildcard&gt; echo
 Router(config)# access-list &lt;100-199&gt; deny ip any any log
-Router(config)# no access-list &lt;100-199&gt;
+Router(config)# no access-list &lt;100-199&gt;    ! menghapus SELURUH ACL
 </code></pre></div>
         <h2 id="c-5-6--standard-named-acl" class="sub">Standard Named ACL</h2>
         <div class="code-block"><pre><code>Router(config)# ip access-list standard &lt;name&gt;
@@ -983,12 +1066,14 @@ Router(config)# access-list &lt;100-199&gt; permit tcp any host &lt;destination-
 ! Operator port: eq, neq, gt, lt, range
 </code></pre></div>
         <h2 id="c-5-6--menerapkan-acl-ke-interface" class="sub">Menerapkan ACL ke Interface</h2>
-        <div class="code-block"><pre><code>Router(config-if)# ip access-group &lt;number | name&gt; in
+        <div class="code-block"><pre><code>! PERINGATAN: setiap ACL berakhir dengan implicit deny any; pastikan akses manajemen (SSH) tetap di-permit sebelum diterapkan pada interface yang dipakai untuk remote
+Router(config-if)# ip access-group &lt;number | name&gt; in
 Router(config-if)# ip access-group &lt;number | name&gt; out
 Router(config-if)# no ip access-group &lt;number | name&gt; in
 </code></pre></div>
         <h2 id="c-5-6--menerapkan-acl-ke-vty-line" class="sub">Menerapkan ACL ke VTY Line</h2>
-        <div class="code-block"><pre><code>Router(config-line)# access-class &lt;number | name&gt; in
+        <div class="code-block"><pre><code>! PERINGATAN: pastikan IP admin ter-permit di ACL; jika tidak, akses VTY (SSH/Telnet) bisa terkunci
+Router(config-line)# access-class &lt;number | name&gt; in
 Router(config-line)# access-class &lt;number | name&gt; out
 </code></pre></div>
         <h2 id="c-5-6--ipv6-acl" class="sub">IPv6 ACL</h2>
@@ -1009,11 +1094,7 @@ Router# show ip access-lists
 Router# show ip access-lists &lt;name&gt;
 Router# show ipv6 access-lists
 Router# show ip interface &lt;interface&gt; | include access list
-Router# show run | include access-list
-Router# show run | section access-list
-</code></pre></div>
-        <h2 id="c-5-6--reset-counter-acl" class="sub">Reset Counter ACL</h2>
-        <div class="code-block"><pre><code>Router# clear access-list counters
+Router# clear access-list counters
 </code></pre></div>
       </section>
       <section class="page" id="c-5-7" hidden>
@@ -1022,27 +1103,23 @@ Router# show run | section access-list
         <div class="code-block"><pre><code>Switch(config)# ip dhcp snooping
 Switch(config)# ip dhcp snooping vlan &lt;vlan-id&gt;
 Switch(config)# ip dhcp snooping vlan &lt;vlan-range&gt;
+Switch(config)# no ip dhcp snooping information option    ! nonaktifkan Option 82 (switch tidak menyisipkan Option 82 ke paket DHCP)
 Switch(config)# ip dhcp snooping database &lt;url&gt;
 Switch(config)# errdisable recovery cause dhcp-rate-limit
 </code></pre></div>
         <h2 id="c-5-7--dhcp-snooping-per-interface" class="sub">DHCP Snooping — Per Interface</h2>
-        <div class="code-block"><pre><code>Switch(config-if)# ip dhcp snooping trust
+        <div class="code-block"><pre><code>! Catatan: trust hanya untuk uplink/trunk menuju DHCP server atau switch lain; port klien tetap untrusted (berlaku juga untuk DAI)
+Switch(config-if)# ip dhcp snooping trust
 Switch(config-if)# ip dhcp snooping limit rate &lt;rate&gt;
 Switch(config-if)# no ip dhcp snooping trust
 </code></pre></div>
-        <h2 id="c-5-7--dhcp-snooping-disable-option-82" class="sub">DHCP Snooping — Nonaktifkan Option 82</h2>
-        <div class="code-block"><pre><code>Switch(config)# no ip dhcp snooping information option
-</code></pre></div>
-        <p>Lihat juga <a href="#c-5-7--dhcp-relay-trust-option-82">Trust Option 82 pada DHCP Relay</a>.</p>
-        <h2 id="c-5-7--dhcp-snooping-verifikasi" class="sub">DHCP Snooping — Verifikasi</h2>
-        <div class="code-block"><pre><code>Switch# show ip dhcp snooping
-Switch# show ip dhcp snooping binding
-Switch# show ip dhcp snooping statistics
-Switch# show ip dhcp snooping database
-Switch# show run | section dhcp snooping
+        <h2 id="c-5-7--dhcp-relay-trust-option-82" class="sub">DHCP Relay — Trust Option 82 (Router/Relay)</h2>
+        <div class="code-block"><pre><code>! Pasangan Option 82 dari switch snooping: dipasang di router/relay yang menerima paketnya
+Router(config-if)# ip dhcp relay information trusted
 </code></pre></div>
         <h2 id="c-5-7--dynamic-arp-inspection-dai-global" class="sub">Dynamic ARP Inspection (DAI) — Global</h2>
-        <div class="code-block"><pre><code>Switch(config)# ip arp inspection vlan &lt;vlan-id&gt;
+        <div class="code-block"><pre><code>! Catatan: DAI memvalidasi ARP terhadap tabel binding DHCP snooping (aktifkan snooping di VLAN yang sama); host IP statis butuh ARP ACL
+Switch(config)# ip arp inspection vlan &lt;vlan-id&gt;
 Switch(config)# ip arp inspection vlan &lt;vlan-range&gt;
 Switch(config)# ip arp inspection validate src-mac dst-mac ip
 Switch(config)# errdisable recovery cause arp-inspection
@@ -1057,14 +1134,6 @@ Switch(config-if)# no ip arp inspection trust
 Switch(config-arp-nacl)# permit ip host &lt;ip-address&gt; mac host &lt;mac-address&gt;
 Switch(config)# ip arp inspection filter &lt;acl-name&gt; vlan &lt;vlan-id&gt;
 </code></pre></div>
-        <h2 id="c-5-7--dai-verifikasi" class="sub">DAI — Verifikasi</h2>
-        <div class="code-block"><pre><code>Switch# show ip arp inspection
-Switch# show ip arp inspection interfaces
-Switch# show ip arp inspection vlan &lt;vlan-id&gt;
-Switch# show ip arp inspection statistics
-Switch# show ip arp inspection log
-Switch# show run | section arp inspection
-</code></pre></div>
         <h2 id="c-5-7--storm-control" class="sub">Storm Control</h2>
         <div class="code-block"><pre><code>Switch(config-if)# storm-control broadcast level &lt;rising-level&gt; &lt;falling-level&gt;    ! level dalam % bandwidth port
 Switch(config-if)# storm-control multicast level &lt;rising-level&gt;
@@ -1076,13 +1145,15 @@ Switch(config)# errdisable recovery cause storm-control
         <div class="code-block"><pre><code>Switch(config)# ipv6 nd raguard policy &lt;policy-name&gt;
 Switch(config-ra-guard)# device-role &lt;host | monitor | router | switch&gt;
 
+! Pasang policy ke interface atau ke seluruh VLAN
 Switch(config-if)# ipv6 nd raguard attach-policy &lt;policy-name&gt;
 
 Switch(config)# vlan configuration &lt;vlan-id&gt;
 Switch(config-vlan-config)# ipv6 nd raguard attach-policy &lt;policy-name&gt;
 </code></pre></div>
         <h2 id="c-5-7--port-security-konfigurasi-dasar" class="sub">Port Security — Konfigurasi Dasar</h2>
-        <div class="code-block"><pre><code>Switch(config-if)# switchport mode access
+        <div class="code-block"><pre><code>! Catatan: port harus access/trunk statis (bukan dynamic) sebelum port-security bisa diaktifkan
+Switch(config-if)# switchport mode access
 Switch(config-if)# switchport port-security
 Switch(config-if)# switchport port-security maximum &lt;number&gt;
 </code></pre></div>
@@ -1091,7 +1162,8 @@ Switch(config-if)# switchport port-security maximum &lt;number&gt;
 Switch(config-if)# switchport port-security mac-address sticky
 </code></pre></div>
         <h2 id="c-5-7--port-security-violation-mode" class="sub">Port Security — Violation Mode</h2>
-        <div class="code-block"><pre><code>Switch(config-if)# switchport port-security violation protect
+        <div class="code-block"><pre><code>! Pilih salah satu mode (default: shutdown)
+Switch(config-if)# switchport port-security violation protect
 Switch(config-if)# switchport port-security violation restrict
 Switch(config-if)# switchport port-security violation shutdown
 </code></pre></div>
@@ -1110,39 +1182,41 @@ Switch(config-if)# no shutdown
 Switch# clear port-security dynamic interface &lt;interface&gt;
 </code></pre></div>
         <h2 id="c-5-7--verifikasi-umum" class="sub">Verifikasi Umum</h2>
-        <div class="code-block"><pre><code>Switch# show port-security
+        <div class="code-block"><pre><code>Switch# show ip dhcp snooping
+Switch# show ip dhcp snooping binding
+Switch# show ip dhcp snooping statistics
+Switch# show ip dhcp snooping database
+Switch# show ip arp inspection
+Switch# show ip arp inspection interfaces
+Switch# show ip arp inspection vlan &lt;vlan-id&gt;
+Switch# show ip arp inspection statistics
+Switch# show ip arp inspection log
+Switch# show port-security
 Switch# show port-security interface &lt;interface&gt;
 Switch# show port-security address
-Switch# show run | include port-security
 Switch# show storm-control
 Switch# show storm-control broadcast
 Switch# show storm-control &lt;interface&gt;
 Switch# show ipv6 nd raguard policy
 Switch# show ipv6 nd raguard policy &lt;policy-name&gt;
-Switch# show run | section raguard
 </code></pre></div>
       </section>
       <section class="page" id="c-2-8" hidden>
         <h1>AAA (Authentication, Authorization, Accounting) — TACACS+/RADIUS</h1>
         <h2 id="c-2-8--mengaktifkan-aaa" class="sub">Mengaktifkan AAA</h2>
-        <div class="code-block"><pre><code>Router(config)# aaa new-model
+        <div class="code-block"><pre><code>! PERINGATAN: buat user lokal (username ... secret) dan sertakan fallback &quot;local&quot; di method list SEBELUM aaa new-model, agar tidak terkunci
+Router(config)# aaa new-model
 </code></pre></div>
         <h2 id="c-2-8--konfigurasi-radius-server" class="sub">Konfigurasi RADIUS Server</h2>
         <div class="code-block"><pre><code>Router(config)# radius server &lt;name&gt;
 Router(config-radius-server)# address ipv4 &lt;ip-address&gt; auth-port &lt;port&gt; acct-port &lt;port&gt;
 Router(config-radius-server)# key &lt;shared-key&gt;
 </code></pre></div>
-        <p><em>Sintaks lama (single-line):</em></p>
-        <div class="code-block"><pre><code>Router(config)# radius-server host &lt;ip-address&gt; auth-port &lt;port&gt; acct-port &lt;port&gt; key &lt;shared-key&gt;
-</code></pre></div>
         <h2 id="c-2-8--konfigurasi-tacacs-server" class="sub">Konfigurasi TACACS+ Server</h2>
         <div class="code-block"><pre><code>Router(config)# tacacs server &lt;name&gt;
 Router(config-server-tacacs)# address ipv4 &lt;ip-address&gt;
 Router(config-server-tacacs)# key &lt;shared-key&gt;
 Router(config-server-tacacs)# timeout &lt;seconds&gt;
-</code></pre></div>
-        <p><em>Sintaks lama (single-line):</em></p>
-        <div class="code-block"><pre><code>Router(config)# tacacs-server host &lt;ip-address&gt; key &lt;shared-key&gt;
 </code></pre></div>
         <h2 id="c-2-8--aaa-server-group-mengelompokkan-beberapa-server" class="sub">AAA Server Group (mengelompokkan beberapa server)</h2>
         <div class="code-block"><pre><code>Router(config)# aaa group server radius &lt;group-name&gt;
@@ -1152,7 +1226,8 @@ Router(config)# aaa group server tacacs+ &lt;group-name&gt;
 Router(config-sg-tacacs+)# server name &lt;name&gt;
 </code></pre></div>
         <h2 id="c-2-8--aaa-authentication-login" class="sub">AAA Authentication (Login)</h2>
-        <div class="code-block"><pre><code>Router(config)# aaa authentication login default group tacacs+ local
+        <div class="code-block"><pre><code>! List &quot;default&quot;: pilih TACACS+ ATAU RADIUS; mendefinisikan keduanya akan menimpa list yang sama
+Router(config)# aaa authentication login default group tacacs+ local
 Router(config)# aaa authentication login default group radius local
 Router(config)# aaa authentication login &lt;list-name&gt; group &lt;group-name&gt; local
 Router(config)# aaa authentication login &lt;list-name&gt; local
@@ -1185,16 +1260,9 @@ Router# show aaa method-lists all
 Router# show tacacs
 Router# show radius server-group all
 Router# show radius statistics
-Router# show run | section aaa
-Router# show run | include tacacs
-Router# show run | include radius
-</code></pre></div>
-        <h2 id="c-2-8--uji-autentikasi-aaa" class="sub">Uji Autentikasi AAA</h2>
-        <div class="code-block"><pre><code>Router# test aaa group &lt;group-name&gt; &lt;username&gt; &lt;password&gt; legacy
+Router# test aaa group &lt;group-name&gt; &lt;username&gt; &lt;password&gt; legacy
 Router# test aaa group &lt;group-name&gt; &lt;username&gt; &lt;password&gt; new-code
-</code></pre></div>
-        <h2 id="c-2-8--debug-aaa" class="sub">Debug AAA</h2>
-        <div class="code-block"><pre><code>Router# debug aaa authentication
+Router# debug aaa authentication
 Router# debug aaa authorization
 Router# debug tacacs
 Router# debug radius
@@ -1237,24 +1305,11 @@ Router# show tech-support
       </section>
       <section class="page" id="c-logging" hidden>
         <h1>Logging</h1>
-        <h2 id="c-logging--konfigurasi-logging" class="sub">Konfigurasi Logging</h2>
-        <div class="code-block"><pre><code>Router(config)# service timestamps log datetime msec localtime show-timezone
-Router(config)# service timestamps debug datetime msec
-Router(config)# logging buffered &lt;size&gt; &lt;severity&gt;
-Router(config)# logging console &lt;severity&gt;
-Router(config)# logging monitor &lt;severity&gt;
-Router(config)# logging host &lt;ip-address&gt;
-Router(config)# logging source-interface &lt;interface&gt;
-</code></pre></div>
         <h2 id="c-logging--membaca-log" class="sub">Membaca Log</h2>
         <div class="code-block"><pre><code>Router# show logging
 Router# show logging | include %LINK|%LINEPROTO|%SPANTREE|%SW_MATM|%PM
-</code></pre></div>
-        <h2 id="c-logging--pantau-log-pada-sesi-remote" class="sub">Pantau Log pada Sesi Remote</h2>
-        <div class="code-block"><pre><code>Router# terminal monitor    ! tampilkan log/debug pada sesi SSH/Telnet
-</code></pre></div>
-        <h2 id="c-logging--hapus-log-buffer" class="sub">Hapus Log Buffer</h2>
-        <div class="code-block"><pre><code>Router# clear logging
+Router# clear logging
+Router# terminal monitor    ! tampilkan log/debug pada sesi SSH/Telnet
 </code></pre></div>
       </section>
       <section class="page" id="c-packet-capture-debug" hidden>
@@ -1292,7 +1347,7 @@ Router# undebug all
       </section>
       <section class="page" id="c-client-windows-macos-linux" hidden>
         <h1>Client (Windows / macOS / Linux)</h1>
-        <p><em>Komentar berawalan "#" hanya penjelasan, jangan diketik.</em></p>
+        <p><em>Komentar berawalan &quot;#&quot; hanya penjelasan, jangan diketik.</em></p>
         <h2 id="c-client-windows-macos-linux--windows-cmd-powershell" class="sub">Windows (CMD / PowerShell)</h2>
         <div class="code-block"><pre><code># IP configuration: alamat, mask, gateway, DHCP server, DNS
 ipconfig /all
@@ -1312,7 +1367,7 @@ Test-NetConnection &lt;ip-address&gt; -Port &lt;port&gt;
 # Wireless: SSID, BSSID, band, channel, sinyal, authentication, cipher
 netsh wlan show interfaces
 netsh wlan show profiles
-netsh wlan show profile name="&lt;SSID&gt;" key=clear
+netsh wlan show profile name=&quot;&lt;SSID&gt;&quot; key=clear
 netsh wlan show drivers
 </code></pre></div>
         <h2 id="c-client-windows-macos-linux--macos-terminal" class="sub">macOS (Terminal)</h2>
@@ -1320,7 +1375,7 @@ netsh wlan show drivers
 ifconfig
 ipconfig getifaddr en0
 networksetup -listallhardwareports
-networksetup -getinfo "Wi-Fi"
+networksetup -getinfo &quot;Wi-Fi&quot;
 # Perbarui lease DHCP
 sudo ipconfig set en0 DHCP
 # Reachability
@@ -1329,7 +1384,7 @@ traceroute &lt;ip-address&gt;
 netstat -rn
 arp -a
 scutil --dns
-# Wireless: SSID, BSSID, channel, RSSI, security (perintah "airport" sudah deprecated; gunakan wdutil)
+# Wireless: SSID, BSSID, channel, RSSI, security (perintah &quot;airport&quot; sudah deprecated; gunakan wdutil)
 sudo wdutil info
 system_profiler SPAirPortDataType
 </code></pre></div>
@@ -1342,7 +1397,7 @@ ip neigh show
 resolvectl status
 # Perbarui lease DHCP (NetworkManager)
 nmcli connection show
-nmcli connection down "&lt;connection-name&gt;" &amp;&amp; nmcli connection up "&lt;connection-name&gt;"
+nmcli connection down &quot;&lt;connection-name&gt;&quot; &amp;&amp; nmcli connection up &quot;&lt;connection-name&gt;&quot;
 # Reachability
 ping -c 4 &lt;ip-address&gt;
 traceroute &lt;ip-address&gt;
